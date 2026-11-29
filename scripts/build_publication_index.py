@@ -62,7 +62,7 @@ def editions():
 
 def edition_card(item, featured=False):
     month = item["date"].strftime("%B %Y").upper()
-    label = "LATEST EDITION" if featured else month
+    label = "LATEST EDITION" if featured else ("SATURDAY SPECIAL EDITION" if "Saturday Special" in item["title"] else month)
     klass = "edition-item edition-item-featured" if featured else "edition-item"
     lead = item["lead"]
     return (f'<a class="{klass}" href="{item["path"]}">'
@@ -89,11 +89,11 @@ def update_home(latest):
     doc = path.read_text(encoding="utf-8")
     if not latest: return
     date_label = latest["date"].strftime("%d %B %Y").upper()
-    heading = latest["lead"]
-    summary = latest["summary"][:240]
+    heading = latest["lead"].upper()
+    summary = re.sub(r"^THE MGC READ\\s*", "", latest["summary"], flags=re.I)[:240]
     edition_html = (ROOT / latest["path"]).read_text(encoding="utf-8")
     image_match = re.search(r'<figure[^>]*class="[^"]*story-feature-image[^"]*"[^>]*>.*?</figure>', edition_html, re.S)
-    image_block = '<div class="feature-image-wrap"><div class="feature-mark">MGC</div></div>'
+    image_block = '<div class="feature-image-wrap"><div class="feature-mark"><img src="assets/mgc-logo-transparent.png" alt="Motley Gravel Crew logo"></div></div>'
     if image_match:
         src = re.search(r'<img[^>]+src="([^"]+)"', image_match.group(0))
         alt = re.search(r'<img[^>]+alt="([^"]*)"', image_match.group(0))
