@@ -152,6 +152,10 @@ def main():
     # Process the newest edition only; older pages remain untouched.
     edition = files[0]
     doc = edition.read_text(encoding="utf-8")
+    # Respect an explicit editorial decision to use only the neutral MGC feature mark.
+    if 'name="mgc-image-policy" content="reviewed-no-story-images"' in doc:
+        print(f"{edition.name} has been reviewed for imagery; retaining the neutral MGC feature mark.")
+        return
     # Idempotence: do not duplicate images on reruns.
     if "MGC-AUTO-IMAGE-START" in doc:
         print(f"{edition.name} already has automated image placements; leaving unchanged.")
