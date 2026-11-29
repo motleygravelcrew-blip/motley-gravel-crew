@@ -21,3 +21,7 @@ This is conservative automated screening, not a legal guarantee. Commons metadat
 
 ## Trigger and test
 The workflow runs when a dated edition page changes, or manually from GitHub Actions using `workflow_dispatch`. It can be tested on a draft dated page. A successful workflow run and actual published image placements must be confirmed before treating the process as operational.
+
+
+## Explicit no-image editorial decision
+A dated edition may include <meta name="mgc-image-policy" content="reviewed-no-story-images"> when the editor has reviewed the story set and no specific photograph is appropriate. In that case automated image discovery is skipped and the approved MGC brand mark remains the neutral feature treatment.
