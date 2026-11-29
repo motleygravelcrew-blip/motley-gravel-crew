@@ -512,3 +512,51 @@ body.editorial-light{
   .editorial-light .event{padding:19px}
   .editorial-light .links-page .link-event-card{padding:19px}
 }
+
+
+/* MGC Cycling Intelligence — readable story cards */
+.edition-article .edition-story{
+  display:flow-root;
+  margin:22px 0 26px;
+  padding:clamp(20px,3vw,28px);
+  background:linear-gradient(145deg,#101d35,#172943);
+  color:#f8fafc;
+  border:1px solid #293a57;
+  border-radius:14px;
+  box-shadow:0 4px 14px rgba(16,24,40,.08);
+}
+.edition-article .edition-story h3{
+  color:#fff!important;
+  font:800 clamp(22px,2.2vw,28px)/1.15 Inter,Arial,sans-serif;
+  margin:0 0 14px;
+}
+.edition-article .edition-story p,
+.edition-article .edition-story li{
+  color:#c5cfdf!important;
+  line-height:1.8;
+  font-size:14px;
+}
+.edition-article .edition-story p:last-child{margin-bottom:0}
+.edition-article .edition-story strong{color:#fff!important}
+.edition-article .edition-story a{color:#35d9ef;text-decoration:underline;text-underline-offset:3px}
+.edition-article #racing-calendar + ul{
+  list-style:none;
+  display:grid;
+  gap:10px;
+  padding:0;
+  margin:18px 0 28px;
+}
+.edition-article #racing-calendar + ul li{
+  padding:18px 22px;
+  background:#101d35;
+  border:1px solid #293a57;
+  border-radius:12px;
+  color:#c5cfdf!important;
+  box-shadow:0 4px 14px rgba(16,24,40,.05);
+}
+.edition-article #racing-calendar + ul li strong{color:#fff!important}
+@media(max-width:720px){
+  .edition-article .edition-story{padding:19px;margin:18px 0 22px}
+  .edition-article .edition-story p,.edition-article .edition-story li{font-size:14px}
+  .edition-article #racing-calendar + ul li{padding:17px}
+}
