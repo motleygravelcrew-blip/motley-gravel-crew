@@ -104,7 +104,7 @@ for path in sorted(ROOT.glob("20??-??-??.html"), reverse=True):
     old = existing.get(url, {})
     title = old.get("title") or parser.title.strip() or f"MGC Cycling Intelligence — The Intelligence Edition — {published:%d %B %Y}"
     summary = old.get("description") or " ".join(parser.summary_parts).strip()
-    summary = re.sub(r"^THE MGC READ\\s*", "", summary, flags=re.I)
+    summary = re.sub(r"^THE MGC READ\s*", "", summary, flags=re.I)
     if not summary:
         summary = "Read the latest Motley Gravel Crew cycling intelligence edition."
     pub_dt = parse_existing_pubdate(old.get("pubDate", "")) or parse_awst_datetime(parser.published_time, published)
