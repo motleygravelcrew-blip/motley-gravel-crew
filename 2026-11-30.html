@@ -49,6 +49,35 @@
 .edition-footnav{display:flex;flex-wrap:wrap;gap:16px;margin:34px 0 0}
 @media(max-width:720px){.edition-mast{grid-template-columns:1fr;gap:14px}.edition-mast .feature-mark{width:112px;min-height:112px}.edition-mast .page-title{font-size:clamp(42px,12vw,64px)}.edition-article h2{font-size:25px}.edition-article h3{font-size:22px}}
 </style>
+<style id="mgc-editorial-story-cards">
+/* MGC editorial story cards: self-contained so cached stylesheets cannot leave white-on-light text */
+body.editorial-light .edition-article .edition-story{
+ display:flow-root;margin:22px 0 26px;padding:clamp(20px,3vw,28px);
+ background:linear-gradient(145deg,#101d35,#172943);color:#f8fafc;
+ border:1px solid #293a57;border-radius:14px;box-shadow:0 4px 14px rgba(16,24,40,.08)
+}
+body.editorial-light .edition-article .edition-story h3{
+ color:#fff!important;font:800 clamp(22px,2.2vw,28px)/1.15 Inter,Arial,sans-serif!important;
+ margin:0 0 14px
+}
+body.editorial-light .edition-article .edition-story p,
+body.editorial-light .edition-article .edition-story li{
+ color:#c5cfdf!important;line-height:1.8;font-size:14px
+}
+body.editorial-light .edition-article .edition-story strong{color:#fff!important}
+body.editorial-light .edition-article .edition-story a{color:#35d9ef!important;text-decoration:underline;text-underline-offset:3px}
+body.editorial-light .edition-article #racing-calendar + ul{list-style:none;display:grid;gap:10px;padding:0;margin:18px 0 28px}
+body.editorial-light .edition-article #racing-calendar + ul li{
+ padding:18px 22px;background:#101d35;border:1px solid #293a57;border-radius:12px;
+ color:#c5cfdf!important;box-shadow:0 4px 14px rgba(16,24,40,.05)
+}
+body.editorial-light .edition-article #racing-calendar + ul li strong{color:#fff!important}
+@media(max-width:720px){
+ body.editorial-light .edition-article .edition-story{padding:19px;margin:18px 0 22px}
+ body.editorial-light .edition-article .edition-story p,body.editorial-light .edition-article .edition-story li{font-size:14px}
+ body.editorial-light .edition-article #racing-calendar + ul li{padding:17px}
+}
+</style>
 </head>
 <body class="editorial-light">
 <div class="topline"><span>ONE CREW. EVERY RIDE.</span><span>CYCLING INTELLIGENCE · 30 NOVEMBER 2026</span></div>
