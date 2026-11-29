@@ -6,6 +6,17 @@
     <description>Independent cycling journalism covering gravel, road, XCO/XCM, technology and the Western Australian cycling community.</description>
     <language>en-au</language>
     <atom:link href="https://motleygravelcrew.com/feed.xml" rel="self" type="application/rss+xml"/>
+            <item>
+      <title>MGC Cycling Intelligence — The Intelligence Edition — 30 November 2026</title>
+      <link>https://motleygravelcrew.com/2026-11-30.html</link>
+      <guid isPermaLink="true">https://motleygravelcrew.com/2026-11-30.html</guid>
+      <pubDate>Mon, 30 Nov 2026 06:00:00 +0800</pubDate>
+      <description>The MGC Intelligence Edition for 30 November 2026: Harold Tejada's provisional suspension and end of his 2027 Netcompany INEOS agreement; new team performance appointments; Thibau Nys and Sara Casasola win in Tábor; Jai Hindley named AusCycling Road Male Athlete of the Year.</description>
+      <category>Cycling</category>
+      <category>Road</category>
+      <category>Cyclocross</category>
+      <category>Western Australia</category>
+    </item>
     <item>
       <title>MGC Cycling Intelligence — Saturday Special Edition — 28 November 2026</title>
       <link>https://motleygravelcrew.com/2026-11-28.html</link>
@@ -17,6 +28,7 @@
       <category>Cyclocross</category>
       <category>Western Australia</category>
     </item>
+    <item><title>Cycling Intelligence — 26 November 2026 | Motley Gravel Crew</title><link>https://motleygravelcrew.com/2026-11-26.html</link><guid isPermaLink="true">https://motleygravelcrew.com/2026-11-26.html</guid><pubDate>Thu, 26 Nov 2026 06:00:00 +0800</pubDate><description>Today’s MGC edition covers Egan Bernal’s new Netcompany INEOS contract, the opening UCI Cyclo-cross World Cup weekend, Perth’s 2027 BMX Racing National Championships, Connor Wright’s AusCycling award and RoadNats Gran Fondo entry status.</description><category>Cycling</category><category>Western Australia</category></item>
     <item>
       <title>MGC Cycling Intelligence — The Intelligence Edition — 22 November 2026</title>
       <link>https://motleygravelcrew.com/2026-11-22.html</link>
@@ -37,6 +49,5 @@
       <category>Gravel</category>
       <category>Western Australia</category>
     </item>
-    <item><title>Cycling Intelligence — 26 November 2026 | Motley Gravel Crew</title><link>https://motleygravelcrew.com/2026-11-26.html</link><guid isPermaLink="true">https://motleygravelcrew.com/2026-11-26.html</guid><pubDate>Thu, 26 Nov 2026 06:00:00 +0800</pubDate><description>Today’s MGC edition covers Egan Bernal’s new Netcompany INEOS contract, the opening UCI Cyclo-cross World Cup weekend, Perth’s 2027 BMX Racing National Championships, Connor Wright’s AusCycling award and RoadNats Gran Fondo entry status.</description><category>Cycling</category><category>Western Australia</category></item>
   </channel>
 </rss>
