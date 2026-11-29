@@ -90,7 +90,7 @@ def update_home(latest):
     if not latest: return
     date_label = latest["date"].strftime("%d %B %Y").upper()
     heading = latest["lead"].upper()
-    summary = re.sub(r"^THE MGC READ\\s*", "", latest["summary"], flags=re.I)[:240]
+    summary = re.sub(r"^THE MGC READ\s*", "", latest["summary"], flags=re.I)[:240]
     edition_html = (ROOT / latest["path"]).read_text(encoding="utf-8")
     image_match = re.search(r'<figure[^>]*class="[^"]*story-feature-image[^"]*"[^>]*>.*?</figure>', edition_html, re.S)
     image_block = '<div class="feature-image-wrap"><div class="feature-mark"><img src="assets/mgc-logo-transparent.png" alt="Motley Gravel Crew logo"></div></div>'
