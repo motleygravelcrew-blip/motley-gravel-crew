@@ -34,9 +34,9 @@ This is a source/repository audit. The live website could not be independently f
 - The publication workflow regenerates the homepage, archive, editions index, RSS feed, sitemap, and editorial-image directory. Failure therefore affects the automated publication/index-maintenance path, even though the source HTML commits themselves are present.
 
 ### Medium priority — site consistency and maintenance
-- `sitemap.xml` includes `our-story.html` but omits the existing `news.html` page. Confirm whether that omission is intentional; otherwise add it to sitemap generation.
-- `config.json` uses a Strava app-link while the site pages use the canonical club URL `https://www.strava.com/clubs/1103000`. Standardise if the config is consumed by shared components.
-- `README.txt` is stale: it lists only the 21/22 November dated editions and describes the rebuild as prepared on a separate review branch, despite the current main branch containing later updates.
+- `sitemap.xml` previously omitted the existing `news.html` page. This has now been corrected on `main`; the sitemap generator's core-page list was also updated to retain both `news.html` and `our-story.html` after future rebuilds.
+- `config.json` previously used a Strava app-link while site navigation uses the canonical club URL. This has now been standardised to `https://www.strava.com/clubs/1103000`.
+- `README.txt` was stale and has now been rewritten to document all current page types, key assets, publishing automation, deployment, social destinations and recovery procedures.
 - `our-story.html` contains repeated inline CSS declarations for `.story-feature` and `.story-photo`. The last declarations win; consolidate during a future maintenance pass to reduce layout ambiguity.
 - No GitHub Release was present at audit time. The recovery point is a branch reference, not a published Release or annotated tag.
 
@@ -45,6 +45,15 @@ This is a source/repository audit. The live website could not be independently f
 - Check that the latest commit is deployed by Cloudflare Pages and that no build/deployment error is present.
 - Test the site in desktop and mobile browsers, including navigation, images, calendar links, Strava links/embeds, and newsletter subscription flow.
 - Confirm the next scheduled Monday/Thursday Cycling Intelligence publication runs successfully at 6:00 am AWST.
+
+## Maintenance updates applied on main — 30 November 2026
+
+- Added `news.html` to `sitemap.xml`.
+- Updated `scripts/build_publication_index.py` so future generated sitemaps retain both `news.html` and `our-story.html`.
+- Rewrote `README.txt` to reflect the current site structure and actual operating model.
+- Standardised `config.json` to the canonical MGC Strava club URL.
+
+These are maintenance-only updates; the baseline branch remains unchanged.
 
 ## Recovery procedure
 
@@ -59,4 +68,4 @@ Do not delete or move the baseline branch. It is intended to remain a stable rec
 
 ## Audit conclusion
 
-The current repository source is coherently saved and provides a usable recovery baseline. Local relative references passed the repository-level check. However, the publication workflow is currently failing, and live deployment/browser behaviour has not been independently verified. Treat the baseline as a preserved source restore point, not as proof that every live integration or automated publication function is operational.
+The current repository source is coherently saved and provides a usable recovery baseline. Local relative references passed the repository-level check. The publisher confirms that scheduled emails and automatic website updates are working; two GitHub run records nevertheless show failure and should be diagnosed individually. The sitemap, README, Strava configuration and sitemap generator have now been updated on main. Live deployment/browser behaviour was not independently verified in this audit. Treat the baseline as a preserved source restore point, not as proof that every external integration has been browser-tested.
