@@ -53,9 +53,11 @@ The homepage subscription form uses Simple Newsletter and the public RSS feed at
 DEPLOYMENT AND RECOVERY
 - Cloudflare Pages is connected to this GitHub repository; commits to main are intended to deploy the production site.
 - Keep changes on main limited to reviewed production updates.
-- The permanent source recovery point created 30 November 2026 is branch baseline/2026-11-30, pointing to commit 07adea7b1a394c9b12833c3f4b977c6dadb4d3f8.
-- Do not delete or move the baseline branch. Use it as the source reference for a reviewed recovery branch or deployment rollback.
-- The 30 November 2026 source audit is recorded in SITE-AUDIT-2026-11-30.md on branch audit/2026-11-30.
+- The official source recovery point created 30 November 2026 is branch baseline/2026-11-30-official, pointing to commit e3f5d1885abea0146acb1c757e357846ecb03562.
+- This baseline includes the complete website source at the time of the official save, including the latest MGC News/Jersey Project updates.
+- Do not delete or move the baseline branch. Treat it as read-only. Use it as the source reference for a reviewed recovery branch or deployment rollback.
+- The official 30 November 2026 audit is recorded in SITE-AUDIT-2026-11-30-OFFICIAL.md on branch audit/2026-11-30-official.
+- A separate earlier baseline/2026-11-30 branch remains an earlier historical checkpoint; the official recovery point is baseline/2026-11-30-official.
 
 MAINTENANCE NOTES
 - When adding a new root-level page, add it to the sitemap's core page list in scripts/build_publication_index.py so it survives the next automated sitemap rebuild.
