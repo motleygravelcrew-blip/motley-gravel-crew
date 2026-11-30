@@ -33,6 +33,11 @@
 .story-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:24px 0;align-items:start}
 .story-photo-stack{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0;align-self:stretch}
 .story-photo-stack .story-photo{margin:0}
+.story-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.story-photo-column{display:flex;flex-direction:column;gap:22px;min-width:0}
+.story-feature{padding:14px 8px 14px 18px;border-left:3px solid #00bcd4;color:#087f9d;font:800 12px/1.4 Inter,sans-serif;letter-spacing:.12em}
+.story-feature span{display:block;margin-top:8px;color:#101d35;font:700 22px/1.22 'Barlow Condensed',sans-serif;letter-spacing:0}
+@media(max-width:760px){.story-columns{grid-template-columns:1fr}}
 .story-note{padding:12px 4px 12px 16px;background:transparent;border:0;border-left:3px solid #00bcd4;border-radius:0;color:#101d35;font:700 19px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.01em}
 .story-feature{align-self:stretch;padding:16px 8px 16px 18px;border-left:3px solid #00bcd4;color:#087f9d;font:800 12px/1.4 Inter,sans-serif;letter-spacing:.12em}
 .story-feature span{display:block;margin-top:9px;color:#101d35;font:700 23px/1.2 'Barlow Condensed',sans-serif;letter-spacing:0}
@@ -97,7 +102,19 @@
 <p><strong>Dwellingup</strong> is another key destination. The Dwellingup 100 has brought MGC riders back over multiple editions, while the surrounding trails have also hosted plenty of group rides away from race day. The Heritage Rail Trail belongs in this same map of familiar places — another route the crew has returned to many times.</p>
 <p>Collie, Nannup, Margaret River and regional gravel destinations have widened that map. Events are a reason to travel, but the ride, the town and the people encountered along the way are part of the experience too.</p>
 </div>
-<div class="story-photo-grid"><div class="story-photo-stack"><figure class="story-photo"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-b64-src="assets/our-story/IMG_4395.jpeg.b64" alt="The group ride" loading="lazy"><figcaption>The social side of MGC: shared kilometres and riding together beyond race day.</figcaption></figure><div class="story-note">Familiar trails. New destinations. Plenty of reasons to keep riding.</div></div><figure class="story-photo"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-b64-src="assets/our-story/393271532_18357900853075743_1025952079494737703_n-1.jpeg.b64" alt="Cape to Cape" loading="lazy"><figcaption>Justin after a particularly dusty day. A regular at the event over many years.</figcaption></figure><figure class="story-photo"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-b64-src="assets/our-story/IMG_4992.jpeg.b64" alt="Dwellingup 100" loading="lazy"><figcaption>Solomon and Thomas — the start-line and finish-line story across repeated editions.</figcaption></figure><figure class="story-photo"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-b64-src="assets/our-story/IMG_9561.jpeg.b64" alt="Dwellingup 100" loading="lazy"><figcaption>Solomon and Thomas after a hard-earned Dwellingup 100.</figcaption></figure><figure class="story-photo"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-b64-src="assets/our-story/IMG_9548.jpeg.b64" alt="Dwellingup 100 · 2026" loading="lazy"><figcaption>Solomon, Thomas and Justin among the riders on the start line.</figcaption></figure></div>
+<div class="story-photo-grid story-columns">
+<div class="story-photo-column">
+<figure class="story-photo"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-b64-src="assets/our-story/IMG_4395.jpeg.b64" alt="The group ride" loading="lazy"><figcaption>The social side of MGC: shared kilometres and riding together beyond race day.</figcaption></figure>
+<figure class="story-photo"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-b64-src="assets/our-story/IMG_4992.jpeg.b64" alt="Dwellingup 100" loading="lazy"><figcaption>Solomon and Thomas — the start-line and finish-line story across repeated editions.</figcaption></figure>
+<div class="story-feature">MORE THAN A RACE WEEKEND<span>Dwellingup has become a familiar meeting place for MGC — for race days, trail time and the rides in between.</span></div>
+<figure class="story-photo"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-b64-src="assets/our-story/IMG_9548.jpeg.b64" alt="Dwellingup 100 · 2026" loading="lazy"><figcaption>Solomon, Thomas and Justin among the riders on the start line.</figcaption></figure>
+</div>
+<div class="story-photo-column">
+<figure class="story-photo"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-b64-src="assets/our-story/393271532_18357900853075743_1025952079494737703_n-1.jpeg.b64" alt="Cape to Cape" loading="lazy"><figcaption>Justin after a particularly dusty day. A regular at the event over many years.</figcaption></figure>
+<figure class="story-photo"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-b64-src="assets/our-story/IMG_9561.jpeg.b64" alt="Dwellingup 100" loading="lazy"><figcaption>Solomon and Thomas after a hard-earned Dwellingup 100.</figcaption></figure>
+<div class="story-feature">THE PLACES STAY WITH YOU<span>Familiar trails, shared efforts and the people you meet along the way are what bring riders back.</span></div>
+</div>
+</div>
 </section>
 
 <section class="story-section" id="community">
