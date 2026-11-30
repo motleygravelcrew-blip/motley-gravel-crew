@@ -113,7 +113,7 @@ def update_home(latest):
 def update_sitemap(items):
     path = ROOT / "sitemap.xml"
     doc = path.read_text(encoding="utf-8")
-    core = ["", "editions.html", "archive.html", "events.html", "links.html", "routes.html", "about.html"]
+    core = ["", "editions.html", "archive.html", "news.html", "events.html", "links.html", "routes.html", "about.html", "our-story.html"]
     existing = re.findall(r'<url>.*?</url>', doc, re.S)
     by_loc = {}
     for block in existing:
