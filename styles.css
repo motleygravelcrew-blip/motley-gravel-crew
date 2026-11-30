@@ -560,3 +560,53 @@ body.editorial-light{
   .edition-article .edition-story p,.edition-article .edition-story li{font-size:14px}
   .edition-article #racing-calendar + ul li{padding:17px}
 }
+
+
+/* MGC News — Jersey Project contrast and panel hierarchy correction */
+.editorial-light .mgc-news-page .news-section{
+  padding:clamp(22px,3.2vw,38px);
+  background:#101d35;
+  border:1px solid #293a57;
+  border-radius:16px;
+  box-shadow:0 5px 18px rgba(16,24,40,.07);
+}
+.editorial-light .mgc-news-page .news-section-heading{
+  margin-bottom:24px;
+}
+.editorial-light .mgc-news-page .news-kit-copy{
+  background:#172943;
+  border:1px solid #344766;
+  border-radius:13px;
+  box-shadow:none;
+  color:#f8fafc;
+}
+.editorial-light .mgc-news-page .news-kit-copy h3{
+  color:#fff!important;
+}
+.editorial-light .mgc-news-page .news-section .news-kit-copy p{
+  color:#d4deec!important;
+  font-size:14px;
+  line-height:1.8;
+}
+.editorial-light .mgc-news-page .news-section .news-kit-copy .news-placeholder-note{
+  color:#e2eaf5!important;
+  background:rgba(7,16,34,.72);
+  border-left:3px solid #a000f5;
+  border-radius:0 8px 8px 0;
+}
+.editorial-light .mgc-news-page .news-prototype-image{
+  background:#080f22;
+  border:1px solid rgba(39,200,223,.38);
+  border-radius:13px;
+  box-shadow:none;
+}
+.editorial-light .mgc-news-page .news-prototype-image p{
+  color:#dce8f7!important;
+}
+.editorial-light .mgc-news-page .news-announcement-space{
+  background:#172943;
+  border:1px solid #344766;
+}
+@media(max-width:760px){
+  .editorial-light .mgc-news-page .news-section{padding:20px}
+}
