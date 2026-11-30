@@ -754,6 +754,8 @@ body.editorial-light{
   .editorial-light .mgc-news-page .news-announcement-space{padding:22px}
 }
 
+/* Site-wide heading alignment: all semantic headings start at the left edge */
+h1,h2,h3,h4,h5,h6{text-align:left}
 /* Section heading alignment: keep mobile heading wrappers full-width so text starts at the section edge */
 .section-heading > div{min-width:0;text-align:left}
 .section-heading h2{text-align:left}
