@@ -57,6 +57,11 @@
 .story-callout-logo{display:block;width:min(100%,320px);height:auto;max-height:220px;object-fit:contain}
 @media(max-width:760px){.story-photo-grid{column-count:1}.story-section-head h2{font-size:30px}.story-callout{grid-template-columns:1fr}.story-callout-mark{display:none}}
 
+.story-photo-credit-inner{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:clamp(22px,4vw,38px)}
+.story-photo-credit-portrait{width:150px;height:150px;border:2px solid rgba(0,229,255,.65);border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px rgba(0,229,255,.08)}
+.story-photo-credit-portrait img{display:block;width:100%;height:100%;object-fit:cover}
+.story-photo-credit-copy{min-width:0}
+@media(max-width:600px){.story-photo-credit-inner{grid-template-columns:1fr;text-align:center}.story-photo-credit-portrait{margin:0 auto}.story-photo-credit-copy p:not(.eyebrow){margin-left:auto;margin-right:auto}}
 .story-photo-credit{margin:8px 0 52px;padding:clamp(24px,4vw,38px);background:linear-gradient(115deg,#101d35,#1b304d);border:1px solid #293a57;border-top:3px solid #00e5ff;border-radius:14px;color:#fff;box-shadow:0 8px 24px rgba(16,24,40,.09)}
 .story-photo-credit .eyebrow{margin:0 0 9px;color:#35d9ef;font:800 11px/1.4 Inter,sans-serif;letter-spacing:.14em}
 .story-photo-credit h2{margin:0 0 12px;color:#fff;font:900 clamp(28px,4vw,38px)/1 'Barlow Condensed',sans-serif}
@@ -174,10 +179,15 @@
 </section>
 
 <section class="story-photo-credit" aria-labelledby="story-photo-credit-title">
+<div class="story-photo-credit-inner">
+<div class="story-photo-credit-portrait"><img src="assets/stack-art-photos-profile.jpg" alt="Stack Art Photos photographer holding a camera" loading="lazy"></div>
+<div class="story-photo-credit-copy">
 <p class="eyebrow">WITH THANKS · PHOTOGRAPHY CREDIT</p>
 <h2 id="story-photo-credit-title">CAPTURING THE MOMENTS.</h2>
 <p>Some of the photographs featured throughout the MGC story gallery are credited to <strong>Stack Art Photos</strong>. Our thanks for capturing and sharing these moments from the cycling community.</p>
-<a href="https://www.facebook.com/share/1FB5fAqHJ3/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">STACK ART PHOTOS ON FACEBOOK <span aria-hidden="true">↗</span></a>
+<a href="https://www.facebook.com/share/1FB5fAqHJ3/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">VISIT STACK ART PHOTOS ON FACEBOOK <span aria-hidden="true">↗</span></a>
+</div>
+</div>
 </section>
 </main>
 <footer class="footer"><a class="footer-brand" href="index.html"><img class="brand-logo" src="assets/mgc-logo-transparent.png" alt="MGC emblem"><b>MOTLEY GRAVEL CREW</b></a><div class="footer-links"><a href="index.html">Home</a><a href="editions.html">Cycling Intelligence</a><a href="archive.html">Archive</a><a href="news.html">MGC News</a><a href="events.html">Events Calendar</a><a href="links.html">Cycling Links</a><a href="routes.html">MGC Route Library</a><a href="about.html">About MGC</a><a href="https://www.facebook.com/profile.php?id=61554793187506" target="_blank" rel="noopener">Facebook</a><a href="https://www.strava.com/clubs/1103000" target="_blank" rel="noopener">Strava</a></div><p>© <span id="year"></span> Motley Gravel Crew · Western Australia</p></footer>
