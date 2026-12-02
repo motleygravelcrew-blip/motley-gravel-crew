@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
+    <item>
+      <title>MGC Cycling Intelligence — The Intelligence Edition — 3 December 2026</title>
+      <link>https://motleygravelcrew.com/2026-12-03.html</link>
+      <guid isPermaLink="true">https://motleygravelcrew.com/2026-12-03.html</guid>
+      <pubDate>Thu, 03 Dec 2026 06:00:00 +0800</pubDate>
+      <description>Gravel team expansion, Wout van Aert's nine-race cyclocross schedule, Tara Neyland's Oppy Medal, and Western Australian Road Nationals and Tour of the Blackwood updates.</description>
+      <category>Cycling</category><category>Road</category><category>Gravel</category><category>Cyclocross</category><category>Western Australia</category>
+    </item>
     <title>MGC Cycling Intelligence — Motley Gravel Crew</title>
     <link>https://motleygravelcrew.com/</link>
     <description>Independent cycling journalism covering gravel, road, XCO/XCM, technology and the Western Australian cycling community.</description>
