@@ -1,7 +1,7 @@
 # MGC Automatic Editorial Image Discovery
 
 ## What the workflow does
-When a dated MGC edition is added or updated on the main branch, GitHub Actions runs `scripts/discover_editorial_images.py`. The script searches Wikimedia Commons for up to four images matching story headings, checks each file's metadata and downloads only images that pass all automated checks.
+Whenever a dated MGC Cycling Intelligence edition is published to the main branch, the publication workflow runs `scripts/discover_editorial_images.py`. It searches Wikimedia Commons for story-specific photographs, verifies reuse metadata, downloads approved files into `assets/editorial/`, embeds them in the article and updates the homepage lead feature when a suitable lead image is approved.
 
 ## Automated acceptance rules
 - Individual Commons file must expose a licence URL and licence name.
@@ -11,17 +11,14 @@ When a dated MGC edition is added or updated on the main branch, GitHub Actions 
 - Image must be at least 700 × 350 pixels, use JPEG/PNG/WebP, remain under 12 MB and pass file-signature validation.
 - A minimum keyword match between the story heading and image title/description is required.
 - A maximum of four images are added per edition, with no repeated Commons file.
-- If nothing passes, the article is published without an image.
+- Images are stored in the repository; the site does not hotlink the Commons image file.
+- If no image passes all checks, the story remains text-only. The publication continues without an image; no licence or relevance rule is relaxed.
 
 ## Attribution and storage
-Approved images are downloaded into `assets/editorial/` and embedded into the story. Captions link to the original Commons file and the licence, and identify the creator. The site does not hotlink the Commons image file.
+Approved images are downloaded into `assets/editorial/` and embedded into the story. Captions link to the original Commons file and the licence, and identify the creator. The homepage lead feature uses the first approved image and its attribution.
 
-## Important limitation
-This is conservative automated screening, not a legal guarantee. Commons metadata can be incomplete or incorrect, and keyword matching cannot establish that a photograph depicts the exact event or person in a story. The workflow therefore limits itself to explicit, permissive licence metadata and clearly described matches. For high-risk subjects, identifiable individuals, commercial product imagery or event-specific claims, a human editorial review remains advisable. It will never use images from linked news articles merely because they are linked.
+## Safeguards and limitations
+This is conservative automated screening, not a legal guarantee. Commons metadata can be incomplete or incorrect, and keyword matching cannot establish that a photograph depicts the exact event or person. The system therefore uses only explicit, permissive licence metadata and a story-specific match threshold. It will never use images from linked news articles merely because they are linked. For high-risk subjects, identifiable individuals, commercial product imagery or event-specific claims, no suitable image means no image.
 
-## Trigger and test
-The workflow runs when a dated edition page changes, or manually from GitHub Actions using `workflow_dispatch`. It can be tested on a draft dated page. A successful workflow run and actual published image placements must be confirmed before treating the process as operational.
-
-
-## Explicit no-image editorial decision
-A dated edition may include <meta name="mgc-image-policy" content="reviewed-no-story-images"> when the editor has reviewed the story set and no specific photograph is appropriate. In that case automated image discovery is skipped and the approved MGC brand mark remains the neutral feature treatment.
+## Trigger and verification
+The normal publication workflow runs image discovery automatically after a dated edition reaches `main`, before generated indexes are committed. The standalone workflow can also be run manually. A successful workflow run, committed assets and actual image placements must be confirmed before treating the images as live on the website.
