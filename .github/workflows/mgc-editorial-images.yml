@@ -1,22 +1,36 @@
-name: MGC editorial image discovery (manual maintenance only)
+name: MGC editorial image discovery
 
 on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: mgc-editorial-image-discovery
+  cancel-in-progress: false
 
 jobs:
   discover:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Discover candidates without publishing
+      - name: Discover and verify editorial images
+        run: python3 scripts/discover_editorial_images.py
+      - name: Commit approved image assets and placements
         run: |
-          python3 scripts/discover_editorial_images.py
-          git status --short
-          echo "This legacy workflow is report-only. It cannot commit or deploy image changes."
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html assets/editorial 20??-??-??.html
+          if git diff --cached --quiet; then
+            echo "No images passed all checks, or the latest edition already has placements."
+          else
+            git commit -m "Publish verified editorial images"
+            git push origin main
+          fi
