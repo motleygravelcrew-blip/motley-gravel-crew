@@ -225,7 +225,7 @@ figure.story-feature-image figcaption{max-width:100%;overflow-wrap:anywhere}
                 f'<span class="category cyan">{lead_date} · LEAD STORY</span>'
                 f'<h3>{html.escape(lead_heading)}</h3>'
                 f'<p>Selected lead story from the latest MGC Cycling Intelligence briefing.</p>'
-                f'<a class="text-link" href="{edition.name}">READ TODAY\\'S BRIEF <span>↗</span></a>'
+                f"""<a class="text-link" href="{edition.name}">READ TODAY'S BRIEF <span>↗</span></a>"""
                 '</div></div>'
             )
             home, count = re.subn(
