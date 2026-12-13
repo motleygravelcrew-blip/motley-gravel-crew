@@ -760,3 +760,7 @@ h1,h2,h3,h4,h5,h6{text-align:left}
 .section-heading > div{min-width:0;text-align:left}
 .section-heading h2{text-align:left}
 @media(max-width:720px){.section-heading > div{width:100%;align-self:stretch}}
+
+
+/* Change A: text-only Cycling Intelligence feature after owner request to remove adjacent logo */
+.feature-panel.feature-panel-text-only{grid-template-columns:minmax(0,1fr)}
