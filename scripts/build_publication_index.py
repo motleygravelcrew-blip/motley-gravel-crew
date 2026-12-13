@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree.ElementTree import Element, SubElement, ElementTree
 import re
+import html
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://motleygravelcrew.com"
