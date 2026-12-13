@@ -72,15 +72,26 @@ def edition_card(item, featured=False):
 
 def replace_list_page(path, heading, items, empty):
     doc = path.read_text(encoding="utf-8")
-    cards = "".join(edition_card(item, i == 0 and heading == "LATEST INTELLIGENCE EDITIONS")
-                    for i, item in enumerate(items))
-    if not cards: cards = f'<p class="muted-note">{empty}</p>'
-    pattern = r'(<h2 class="subheading">' + re.escape(heading) + r'</h2>\s*<div class="edition-list">).*?(</div>)'
-    if heading == "LATEST INTELLIGENCE EDITIONS":
-        updated, count = re.subn(pattern, lambda m: m.group(1) + cards + m.group(2), doc, count=1, flags=re.S)
+    if heading == "ARCHIVE":
+        entries = []
+        for i, item in enumerate(items):
+            label = "LATEST" if i == 0 else ("SPECIAL" if "Saturday Special" in item["title"] else "")
+            label_html = f'<em>{label}</em>' if label else ""
+            summary = html.escape(item["summary"] or item["lead"])
+            entries.append(
+                f'<a class="archive-entry{" archive-latest" if i == 0 else ""}" href="{item["path"]}">'
+                f'<span class="archive-date">{item["date"]:%d %b %Y}</span>'
+                f'<span class="archive-copy">{label_html}<small>{summary}</small></span>'
+                f'<b>READ ↗</b></a>'
+            )
+        cards = "".join(entries) or f'<p class="muted-note">{empty}</p>'
+        pattern = r'(<div class="archive-list">).*?(</div>)'
     else:
-        pattern = r'(<div class="edition-list">).*?(</div>)'
-        updated, count = re.subn(pattern, lambda m: m.group(1) + cards + m.group(2), doc, count=1, flags=re.S)
+        cards = "".join(edition_card(item, i == 0 and heading == "LATEST INTELLIGENCE EDITIONS")
+                        for i, item in enumerate(items))
+        if not cards: cards = f'<p class="muted-note">{empty}</p>'
+        pattern = r'(<h2 class="subheading">' + re.escape(heading) + r'</h2>\s*<div class="edition-list">).*?(</div>)'
+    updated, count = re.subn(pattern, lambda m: m.group(1) + cards + m.group(2), doc, count=1, flags=re.S)
     if count != 1: raise RuntimeError(f"Could not safely locate edition list in {path.name}")
     path.write_text(updated, encoding="utf-8")
 
