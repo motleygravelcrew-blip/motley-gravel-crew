@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - '20??-??-??.html'
+      - '20*.html'
   workflow_dispatch:
 
 permissions:
