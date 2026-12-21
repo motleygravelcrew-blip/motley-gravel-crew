@@ -764,3 +764,20 @@ h1,h2,h3,h4,h5,h6{text-align:left}
 
 /* Change A: text-only Cycling Intelligence feature after owner request to remove adjacent logo */
 .feature-panel.feature-panel-text-only{grid-template-columns:minmax(0,1fr)}
+
+
+/* Temporary 2026 Christmas homepage feature */
+.christmas-home-feature{
+  width:min(1100px,calc(100% - 48px));
+  margin:clamp(28px,4vw,52px) auto;
+  overflow:hidden;
+  border:1px solid rgba(0,212,245,.32);
+  border-radius:14px;
+  background:#070912;
+  box-shadow:0 12px 34px rgba(0,0,0,.22);
+}
+.christmas-home-feature[hidden]{display:none}
+.christmas-home-feature img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:600px){
+  .christmas-home-feature{width:calc(100% - 28px);margin:24px auto;border-radius:10px}
+}
