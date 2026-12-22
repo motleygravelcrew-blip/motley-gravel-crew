@@ -2,6 +2,8 @@
 """Normalise MGC page-level search and social metadata without changing page copy."""
 from __future__ import annotations
 from datetime import date
+from email.utils import parsedate_to_datetime
+from xml.etree import ElementTree as ET
 from html import escape
 from pathlib import Path
 import json
