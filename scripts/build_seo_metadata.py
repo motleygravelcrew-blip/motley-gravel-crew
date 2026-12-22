@@ -12,17 +12,17 @@ SITE = "https://motleygravelcrew.com"
 LOGO = SITE + "/assets/mgc-logo-512.webp"
 
 def meta_value(doc, attr, key):
-    pattern = rf'<meta\s+{attr}=["\']{re.escape(key)}["\']\s+content=["\']([^"\']*)["\']'
+    pattern = rf'<meta\s+{attr}="{re.escape(key)}"\s+content="([^"]*)"'
     match = re.search(pattern, doc, re.I)
     if not match:
-        pattern = rf'<meta\s+content=["\']([^"\']*)["\']\s+{attr}=["\']{re.escape(key)}["\']'
+        pattern = rf'<meta\s+content="([^"]*)"\s+{attr}="{re.escape(key)}"'
         match = re.search(pattern, doc, re.I)
     return match.group(1) if match else ""
 
 def set_meta(doc, attr, key, value):
     value = escape(value, quote=True)
     pattern = re.compile(
-        rf'<meta\s+(?:{attr}=["\']{re.escape(key)}["\']\s+content=["\'][^"\']*["\']|content=["\'][^"\']*["\']\s+{attr}=["\']{re.escape(key)}["\'])\s*/?>',
+        rf'<meta\s+(?:{attr}="{re.escape(key)}"\s+content="[^"]*"|content="[^"]*"\s+{attr}="{re.escape(key)}")\s*/?>',
         re.I
     )
     tag = f'<meta {attr}="{key}" content="{value}">'
@@ -31,7 +31,7 @@ def set_meta(doc, attr, key, value):
     return re.sub(r'</head>', tag + '\n</head>', doc, count=1, flags=re.I)
 
 def set_link(doc, rel, href):
-    pattern = re.compile(r'<link\s+rel=["\']' + re.escape(rel) + r'["\']\s+href=["\'][^"\']*["\']\s*/?>', re.I)
+    pattern = re.compile(r'<link\s+rel="' + re.escape(rel) + r'"\s+href="[^"]*"\s*/?>', re.I)
     tag = f'<link rel="{rel}" href="{escape(href, quote=True)}">'
     if pattern.search(doc):
         return pattern.sub(lambda _: tag, doc, count=1)
@@ -77,7 +77,6 @@ def main():
                 "description": description,
                 "datePublished": published,
                 "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
-                "image": [LOGO],
                 "publisher": {
                     "@type": "Organization",
                     "name": "Motley Gravel Crew",
