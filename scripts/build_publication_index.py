@@ -97,6 +97,32 @@ def replace_list_page(path, heading, items, empty):
     if count != 1: raise RuntimeError(f"Could not safely locate edition list in {path.name}")
     path.write_text(updated, encoding="utf-8")
 
+def update_latest_edition_page(latest):
+    """Update the current-edition feature without reintroducing an old edition list."""
+    if not latest:
+        return
+    path = ROOT / "editions.html"
+    doc = path.read_text(encoding="utf-8")
+    date_label = latest["date"].strftime("%d %B %Y").upper()
+    summary = latest["summary"] or latest["lead"]
+    section = (
+        '<div class="latest-intelligence-label">'
+        f'<span class="category cyan">LATEST EDITION · {date_label}</span>'
+        '<span class="latest-live-dot">LATEST BRIEFING</span></div>'
+        f'<h2 id="latest-intelligence-heading">{html.escape(latest["lead"].upper())}</h2>'
+        f'<p>{html.escape(summary)}</p>'
+        f'<a class="button button-gradient" href="{latest["path"]}">'
+        'READ THE LATEST EDITION <span>↗</span></a>'
+    )
+    pattern = r'(<section class="latest-intelligence"[^>]*>).*?(</section>)'
+    updated, count = re.subn(
+        pattern, lambda match: match.group(1) + section + match.group(2),
+        doc, count=1, flags=re.S
+    )
+    if count != 1:
+        raise RuntimeError("Could not safely locate latest-edition feature in editions.html")
+    path.write_text(updated, encoding="utf-8")
+
 def update_home(latest):
     path = ROOT / "index.html"
     doc = path.read_text(encoding="utf-8")
@@ -178,7 +204,7 @@ def main():
     items = editions()
     latest = items[0] if items else None
     replace_list_page(ROOT / "archive.html", "ARCHIVE", items, "No editions have been published yet.")
-    replace_list_page(ROOT / "editions.html", "LATEST INTELLIGENCE EDITIONS", items[:5], "No editions have been published yet.")
+    update_latest_edition_page(latest)
     update_home(latest)
     update_sitemap(items)
     # Keep the existing RSS builder as the single feed implementation.
