@@ -167,9 +167,9 @@ def update_sitemap(items):
             f"<url><loc>{SITE}/{item['path']}</loc><lastmod>{lastmod}</lastmod></url>"
         )
     path.write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n  '
-        + "\\n  ".join(blocks) + '\\n</urlset>\\n',
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  '
+        + "\n  ".join(blocks) + '\n</urlset>\n',
         encoding="utf-8"
     )
 
