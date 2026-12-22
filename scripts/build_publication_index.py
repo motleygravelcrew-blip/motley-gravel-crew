@@ -169,8 +169,7 @@ def update_sitemap(items):
             "links.html", "routes.html", "about.html", "our-story.html"]
     fallback = date.today().isoformat()
     names = list(core)
-    names += [item["path"] for item in items]
-    excluded = set(names)
+    excluded = set(core) | {item["path"] for item in items} | {"index.html"}
     # Include every other public HTML page (e.g. individual route pages).
     names += sorted(p.name for p in ROOT.glob("*.html")
                     if p.name not in excluded and not EDITION_RE.match(p.name))
