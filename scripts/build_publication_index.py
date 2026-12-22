@@ -106,7 +106,8 @@ def update_home(latest):
     summary = re.sub(r"^THE MGC READ\s*", "", latest["summary"], flags=re.I)[:240]
     edition_html = (ROOT / latest["path"]).read_text(encoding="utf-8")
     image_match = re.search(r'<figure[^>]*class="[^"]*story-feature-image[^"]*"[^>]*>.*?</figure>', edition_html, re.S)
-    image_block = '<div class="feature-image-wrap"><div class="feature-mark"><img src="assets/mgc-logo-transparent.png" alt="Motley Gravel Crew logo"></div></div>'
+    text_only = bool(re.search(r'<div class="feature-panel[^"]*feature-panel-text-only', doc))
+    image_block = "" if text_only else '<div class="feature-image-wrap"><div class="feature-mark"><img src="assets/mgc-logo-transparent.png" alt="Motley Gravel Crew logo"></div></div>'
     if image_match:
         src = re.search(r'<img[^>]+src="([^"]+)"', image_match.group(0))
         alt = re.search(r'<img[^>]+alt="([^"]*)"', image_match.group(0))
