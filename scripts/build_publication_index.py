@@ -145,7 +145,7 @@ def update_home(latest):
     panel = (f'{image_block}<div><span class="category cyan">{date_label} · LEAD STORY</span>'
              f'<h3>{heading}</h3><p>{summary}</p>'
              f'<a class="text-link" href="{latest["path"]}">READ THE INTELLIGENCE EDITION <span>↗</span></a></div></div>')
-    pattern = r'(<section class="section">.*?<div class="feature-panel">).*?(</section>)'
+    pattern = r'(<section class="section">.*?<div class="feature-panel[^"]*">).*?(</section>)'
     updated, count = re.subn(pattern, lambda m: m.group(1) + panel + m.group(2), doc, count=1, flags=re.S)
     if count != 1: raise RuntimeError("Could not safely locate homepage Cycling Intelligence feature section")
     path.write_text(updated, encoding="utf-8")
