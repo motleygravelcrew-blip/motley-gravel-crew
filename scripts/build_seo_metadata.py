@@ -39,6 +39,22 @@ def set_link(doc, rel, href):
         return pattern.sub(lambda _: tag, doc, count=1)
     return re.sub(r'</head>', tag + '\n</head>', doc, count=1, flags=re.I)
 
+def publication_datetime(path):
+    """Prefer the exact RSS publication timestamp; use 06:00 AWST only as fallback."""
+    feed = ROOT / "feed.xml"
+    if feed.is_file():
+        try:
+            root = ET.parse(feed).getroot()
+            target = SITE + "/" + path.name
+            for item in root.findall("./channel/item"):
+                if (item.findtext("link") or "").strip() == target:
+                    raw = (item.findtext("pubDate") or "").strip()
+                    if raw:
+                        return parsedate_to_datetime(raw).isoformat()
+        except (ET.ParseError, TypeError, ValueError):
+            pass
+    return date.fromisoformat(path.stem).isoformat() + "T06:00:00+08:00"
+
 def main():
     pages = sorted(ROOT.glob("*.html"))
     for path in pages:
@@ -70,7 +86,7 @@ def main():
         ]:
             doc = set_meta(doc, attr, key, value)
         if dated:
-            published = date.fromisoformat(path.stem).isoformat() + "T06:00:00+08:00"
+            published = publication_datetime(path)
             doc = set_meta(doc, "property", "article:published_time", published)
             schema = {
                 "@context": "https://schema.org",
