@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - '20*.html'
+      - '20*.html'\n      - '*.html'\n      - 'scripts/**'\n      - 'sitemap.xml'
   workflow_dispatch:
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
         run: python3 scripts/build_publication_index.py
       - name: Validate generated publication files
         run: |
-          python3 -m py_compile scripts/build_publication_index.py scripts/build_rss_feed.py scripts/discover_editorial_images.py
+          python3 -m py_compile scripts/build_publication_index.py scripts/build_seo_metadata.py scripts/build_rss_feed.py scripts/discover_editorial_images.py
           python3 - <<'PY'
           from pathlib import Path
           from xml.etree import ElementTree as ET

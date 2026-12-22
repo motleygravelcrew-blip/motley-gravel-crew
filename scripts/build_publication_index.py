@@ -3,6 +3,7 @@
 from datetime import date, datetime, time, timezone, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
+import subprocess
 from xml.etree.ElementTree import Element, SubElement, ElementTree
 import re
 import html
@@ -122,28 +123,55 @@ def update_home(latest):
     if count != 1: raise RuntimeError("Could not safely locate homepage Cycling Intelligence feature section")
     path.write_text(updated, encoding="utf-8")
 
+def git_lastmod(path, fallback):
+    """Return the last commit date that changed this page, not today's build date."""
+    result = subprocess.run(
+        ["git", "log", "-1", "--format=%cs", "--", str(path)],
+        cwd=ROOT, capture_output=True, text=True, check=False
+    )
+    value = result.stdout.strip()
+    try:
+        return date.fromisoformat(value).isoformat()
+    except ValueError:
+        return fallback
+
+
 def update_sitemap(items):
     path = ROOT / "sitemap.xml"
-    doc = path.read_text(encoding="utf-8")
-    core = ["", "editions.html", "archive.html", "news.html", "events.html", "links.html", "routes.html", "about.html", "our-story.html"]
-    existing = re.findall(r'<url>.*?</url>', doc, re.S)
-    by_loc = {}
-    for block in existing:
-        m = re.search(r"<loc>https://motleygravelcrew\.com/([^<]*)</loc>", block)
-        if m: by_loc[m.group(1)] = block
-    today = date.today().isoformat()
-    for name in core:
-        if name not in by_loc:
-            by_loc[name] = f"<url><loc>{SITE}/{name}</loc><lastmod>{today}</lastmod></url>"
+    core = ["", "editions.html", "archive.html", "news.html", "events.html",
+            "links.html", "routes.html", "about.html", "our-story.html"]
+    fallback = date.today().isoformat()
+    names = list(core)
+    names += [item["path"] for item in items]
+    excluded = set(names)
+    # Include every other public HTML page (e.g. individual route pages).
+    names += sorted(p.name for p in ROOT.glob("*.html")
+                    if p.name not in excluded and not EDITION_RE.match(p.name))
+    blocks = []
+    seen = set()
+    for name in names:
+        if name in seen:
+            continue
+        seen.add(name)
+        file_path = ROOT / ("index.html" if name == "" else name)
+        if not file_path.is_file():
+            continue
+        lastmod = git_lastmod(file_path, fallback)
+        blocks.append(
+            f"<url><loc>{SITE}/{name}</loc><lastmod>{lastmod}</lastmod></url>"
+        )
     for item in items:
-        name = item["path"]
-        by_loc[name] = f"<url><loc>{SITE}/{name}</loc><lastmod>{item['date'].isoformat()}</lastmod></url>"
-    route = by_loc.get("mgc-jarrahdale-loop.html")
-    if route: by_loc["mgc-jarrahdale-loop.html"] = route
-    blocks = [by_loc[k] for k in core if k in by_loc]
-    blocks += [by_loc[item["path"]] for item in items]
-    if route: blocks.append(route)
-    path.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  ' + "\n  ".join(blocks) + '\n</urlset>\n', encoding="utf-8")
+        file_path = ROOT / item["path"]
+        lastmod = git_lastmod(file_path, item["date"].isoformat())
+        blocks.append(
+            f"<url><loc>{SITE}/{item['path']}</loc><lastmod>{lastmod}</lastmod></url>"
+        )
+    path.write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n  '
+        + "\\n  ".join(blocks) + '\\n</urlset>\\n',
+        encoding="utf-8"
+    )
 
 def main():
     items = editions()
