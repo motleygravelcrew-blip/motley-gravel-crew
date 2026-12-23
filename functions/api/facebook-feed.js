@@ -8,7 +8,7 @@ export async function onRequestGet({ env }) {
     return json({ error: "Facebook feed is not configured." }, 503, { "Cache-Control": "no-store" });
   }
 
-  const cacheKey = new Request("https://motleygravelcrew.com/api/facebook-feed");
+  const cacheKey = new Request("https://motleygravelcrew.com/api/facebook-feed?schema=shared-v2");
   const cache = caches.default;
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
