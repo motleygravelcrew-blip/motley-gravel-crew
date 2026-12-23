@@ -47,7 +47,7 @@
     const displayMessage = candidates.find((value) =>
       typeof value === "string" &&
       value.trim() &&
-      !/^(this content isn't available right now|motley gravel crew updated their (status|profile picture|cover photo)\.?$)/i.test(value.trim())
+      !/^(this content isn't available right now|when this happens, it's usually because the owner only shared it with a small group of people, changed who can see it or it's been deleted\.?|motley gravel crew updated their (status|profile picture|cover photo)\.?$)/i.test(value.trim())
     ) || "";
     if (displayMessage) {
       const message = document.createElement("p");
@@ -85,7 +85,9 @@
       return response.json();
     })
     .then((payload) => {
-      const posts = Array.isArray(payload.posts) ? payload.posts.slice(0, 6) : [];
+      const posts = Array.isArray(payload.posts)
+        ? payload.posts.filter((post) => !/updated their (profile picture|cover photo)\.?$/i.test(post.story || "")).slice(0, 6)
+        : [];
       if (!posts.length) {
         status.textContent = "There are no recent Facebook posts to display. Visit the MGC Facebook page for the latest.";
         return;
