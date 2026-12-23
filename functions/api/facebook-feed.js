@@ -13,8 +13,12 @@ export async function onRequestGet({ env }) {
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
-  const graphUrl = new URL(`https://graph.facebook.com/${GRAPH_VERSION}/${PAGE_ID}/posts`);
-  graphUrl.searchParams.set("fields", "id,message,created_time,permalink_url,full_picture");
+  // /feed includes Page shares/reposts; /posts can omit important shared-feed content.
+  const graphUrl = new URL(`https://graph.facebook.com/${GRAPH_VERSION}/${PAGE_ID}/feed`);
+  graphUrl.searchParams.set(
+    "fields",
+    "id,message,story,created_time,permalink_url,full_picture,attachments{media,type,url,title,description,subattachments{media,type,url,title,description}}"
+  );
   graphUrl.searchParams.set("limit", "10");
   graphUrl.searchParams.set("access_token", token);
 
@@ -27,13 +31,26 @@ export async function onRequestGet({ env }) {
       return json({ error: "Facebook feed could not be retrieved." }, 502, { "Cache-Control": "no-store" });
     }
 
-    const posts = (Array.isArray(payload.data) ? payload.data : []).map((post) => ({
-      id: typeof post.id === "string" ? post.id : "",
-      message: typeof post.message === "string" ? post.message : "",
-      created_time: typeof post.created_time === "string" ? post.created_time : "",
-      permalink_url: typeof post.permalink_url === "string" ? post.permalink_url : "",
-      full_picture: typeof post.full_picture === "string" ? post.full_picture : ""
-    }));
+    const posts = (Array.isArray(payload.data) ? payload.data : []).map((post) => {
+      const attachment = Array.isArray(post.attachments?.data) ? post.attachments.data[0] : null;
+      const nested = Array.isArray(attachment?.subattachments?.data) ? attachment.subattachments.data : [];
+      const imageCandidates = [
+        post.full_picture,
+        attachment?.media?.image?.src,
+        ...nested.map((item) => item?.media?.image?.src)
+      ];
+      const image = imageCandidates.find((value) => typeof value === "string" && value.startsWith("https://")) || "";
+      return {
+        id: typeof post.id === "string" ? post.id : "",
+        message: typeof post.message === "string" ? post.message : "",
+        story: typeof post.story === "string" ? post.story : "",
+        attachment_title: typeof attachment?.title === "string" ? attachment.title : "",
+        attachment_description: typeof attachment?.description === "string" ? attachment.description : "",
+        created_time: typeof post.created_time === "string" ? post.created_time : "",
+        permalink_url: typeof post.permalink_url === "string" ? post.permalink_url : "",
+        full_picture: image
+      };
+    });
 
     const response = json({ posts, fetched_at: new Date().toISOString() }, 200, {
       "Cache-Control": `public, max-age=${CACHE_SECONDS}`
