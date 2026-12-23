@@ -8,7 +8,7 @@ export async function onRequestGet({ env }) {
     return json({ error: "Facebook feed is not configured." }, 503, { "Cache-Control": "no-store" });
   }
 
-  const cacheKey = new Request("https://motleygravelcrew.com/api/facebook-feed?schema=diagnostic-v3");
+  const cacheKey = new Request("https://motleygravelcrew.com/api/facebook-feed?schema=curated-v4");
   const cache = caches.default;
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
@@ -19,7 +19,7 @@ export async function onRequestGet({ env }) {
     "fields",
     "id,message,story,created_time,permalink_url,full_picture,attachments{media,type,url,title,description,subattachments{media,type,url,title,description}}"
   );
-  graphUrl.searchParams.set("limit", "10");
+  graphUrl.searchParams.set("limit", "20");
   graphUrl.searchParams.set("access_token", token);
 
   try {
