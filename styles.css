@@ -924,3 +924,17 @@ h1,h2,h3,h4,h5,h6{text-align:left}
 .mgc-social-post{height:auto;min-height:190px}
 .mgc-social-post:not(:has(.mgc-social-post-image)){height:auto;min-height:190px}
 
+
+
+/* MGC Facebook shared-post embeds */
+.mgc-social-post-embed{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:650px;
+  border:0;
+  background:#fff;
+}
+@media(max-width:600px){
+  .mgc-social-post-embed{height:620px}
+}
