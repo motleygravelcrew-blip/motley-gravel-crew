@@ -43,7 +43,7 @@
     date.className = "mgc-social-post-date";
     body.appendChild(date);
 
-    const candidates = [post.message, post.attachment_title, post.attachment_description, post.story];
+    const candidates = [post.message, post.attachment_description, post.attachment_title, post.story];
     const displayMessage = candidates.find((value) =>
       typeof value === "string" &&
       value.trim() &&
@@ -86,7 +86,10 @@
     })
     .then((payload) => {
       const posts = Array.isArray(payload.posts)
-        ? payload.posts.filter((post) => !/updated their (profile picture|cover photo)\.?$/i.test(post.story || "")).slice(0, 6)
+        ? payload.posts.filter((post) =>
+          !/updated their (status|profile picture|cover photo)\.?$/i.test(post.story || "") &&
+          !/^motley gravel crew$/i.test(post.attachment_title || "")
+        ).slice(0, 6)
         : [];
       if (!posts.length) {
         status.textContent = "There are no recent Facebook posts to display. Visit the MGC Facebook page for the latest.";
