@@ -43,7 +43,13 @@
     date.className = "mgc-social-post-date";
     body.appendChild(date);
 
-    const displayMessage = post.message || post.attachment_title || post.attachment_description || post.story || "";\n    if (displayMessage) {
+    const candidates = [post.message, post.attachment_title, post.attachment_description, post.story];
+    const displayMessage = candidates.find((value) =>
+      typeof value === "string" &&
+      value.trim() &&
+      !/^(this content isn't available right now|motley gravel crew updated their (status|profile picture|cover photo)\.?$)/i.test(value.trim())
+    ) || "";
+    if (displayMessage) {
       const message = document.createElement("p");
       message.className = "mgc-social-post-message";
       message.textContent = displayMessage;
