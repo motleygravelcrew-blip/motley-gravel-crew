@@ -44,31 +44,19 @@
     const pagePostUrl = safeUrl(post.permalink_url);
     const sharedFacebookPost = isFacebookPostUrl(sharedUrl);
 
-    // Embed the original publisher's public Facebook post, while retaining
-    // the MGC share caption and link to the MGC Page post.
-    if (sharedFacebookPost) {
-      const embed = document.createElement("iframe");
-      embed.src = "https://www.facebook.com/plugins/post.php?href=" +
-        encodeURIComponent(sharedUrl.href) + "&show_text=true&width=500";
-      embed.title = "Original shared Facebook post";
-      embed.loading = "lazy";
-      embed.referrerPolicy = "strict-origin-when-cross-origin";
-      embed.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share");
-      embed.className = "mgc-social-post-embed";
-      card.appendChild(embed);
-      card.classList.add("mgc-social-post-shared");
-    } else {
-      const imageUrl = safeFacebookImage(post.full_picture);
-      if (imageUrl) {
-        const image = document.createElement("img");
-        image.src = imageUrl;
-        image.alt = cleanText(post.attachment_title) || "Image from a Motley Gravel Crew Facebook post";
-        image.loading = "lazy";
-        image.decoding = "async";
-        image.className = "mgc-social-post-image";
-        card.appendChild(image);
-      }
+    // Use a compact image preview for shared posts rather than a tall
+    // Facebook iframe. The original post remains directly linked below.
+    const imageUrl = safeFacebookImage(post.full_picture);
+    if (imageUrl) {
+      const image = document.createElement("img");
+      image.src = imageUrl;
+      image.alt = cleanText(post.attachment_title) || "Image from a Motley Gravel Crew Facebook post";
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.className = "mgc-social-post-image";
+      card.appendChild(image);
     }
+    if (sharedFacebookPost) card.classList.add("mgc-social-post-shared");
 
     const date = document.createElement("time");
     const parsedDate = new Date(post.created_time);
@@ -100,13 +88,13 @@
       body.appendChild(message);
     }
 
-    if (sharedUrl && !isFacebookHost(sharedUrl)) {
+    if (sharedUrl) {
       const sourceLink = document.createElement("a");
       sourceLink.href = sharedUrl.href;
       sourceLink.target = "_blank";
       sourceLink.rel = "noopener noreferrer";
       sourceLink.className = "mgc-social-post-link mgc-social-post-source-link";
-      sourceLink.textContent = "OPEN SHARED LINK ↗";
+      sourceLink.textContent = sharedFacebookPost ? "VIEW ORIGINAL POST ↗" : "OPEN SHARED LINK ↗";
       body.appendChild(sourceLink);
     }
 
