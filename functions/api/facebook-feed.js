@@ -46,7 +46,7 @@ export async function onRequestGet({ env }) {
         story: typeof post.story === "string" ? post.story : "",
         attachment_title: typeof attachment?.title === "string" ? attachment.title : "",
         attachment_description: typeof attachment?.description === "string" ? attachment.description : "",
-        shared_url: typeof attachment?.target?.url === "string" ? attachment.target.url : (typeof attachment?.url === "string" ? attachment.url : ""),
+        shared_url: typeof attachment?.url === "string" ? attachment.url : "",
         created_time: typeof post.created_time === "string" ? post.created_time : "",
         permalink_url: typeof post.permalink_url === "string" ? post.permalink_url : "",
         full_picture: image
