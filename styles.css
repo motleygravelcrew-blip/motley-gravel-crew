@@ -885,3 +885,34 @@ h1,h2,h3,h4,h5,h6{text-align:left}
   .mgc-social-feed-grid{grid-template-columns:1fr}
   .mgc-social-post-image{height:auto;max-height:280px;object-fit:cover}
 }
+
+
+/* MGC Facebook feed refinement: restore CDN image host matching and button contrast */
+.editorial-light .mgc-social-feed-heading > a.button.button-outline{
+  color:#f8fafc!important;
+  -webkit-text-fill-color:#f8fafc;
+  background:#0b1428;
+  border:1px solid rgba(49,213,233,.72);
+  box-shadow:0 0 0 1px rgba(49,213,233,.08) inset;
+}
+.editorial-light .mgc-social-feed-heading > a.button.button-outline:hover{
+  color:#07111f!important;
+  -webkit-text-fill-color:#07111f;
+  background:#31d5e9;
+  border-color:#31d5e9;
+}
+.mgc-social-post-image{
+  width:100%;
+  aspect-ratio:16/10;
+  height:auto;
+  min-height:150px;
+  object-fit:cover;
+  background:#101d35;
+}
+@media(max-width:600px){
+  .mgc-social-post-image{
+    aspect-ratio:16/10;
+    height:auto;
+    max-height:none;
+  }
+}
