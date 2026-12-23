@@ -7,7 +7,7 @@
   const safeFacebookImage = (value) => {
     try {
       const url = new URL(value);
-      return url.protocol === "https:" && /(^|\\.)fbcdn\\.net$|(^|\\.)fbsbx\\.com$/i.test(url.hostname) ? url.href : "";
+      return url.protocol === "https:" && /(^|\.)fbcdn\.net$|(^|\.)fbsbx\.com$/i.test(url.hostname) ? url.href : "";
     } catch (_) { return ""; }
   };
 
