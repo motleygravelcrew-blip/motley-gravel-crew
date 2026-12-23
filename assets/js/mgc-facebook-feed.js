@@ -43,10 +43,10 @@
     date.className = "mgc-social-post-date";
     body.appendChild(date);
 
-    if (post.message) {
+    const displayMessage = post.message || post.attachment_title || post.attachment_description || post.story || "";\n    if (displayMessage) {
       const message = document.createElement("p");
       message.className = "mgc-social-post-message";
-      message.textContent = post.message;
+      message.textContent = displayMessage;
       body.appendChild(message);
     } else {
       const message = document.createElement("p");
