@@ -17,7 +17,25 @@
     const body = document.createElement("div");
     body.className = "mgc-social-post-body";
 
-    if (post.full_picture) {
+    let hasSharedEmbed = false;
+    if (typeof post.shared_url === "string" && post.shared_url) {
+      try {
+        const sharedUrl = new URL(post.shared_url);
+        if (sharedUrl.protocol === "https:" && (sharedUrl.hostname === "facebook.com" || sharedUrl.hostname.endsWith(".facebook.com"))) {
+          const embed = document.createElement("iframe");
+          embed.src = "https://www.facebook.com/plugins/post.php?href=" + encodeURIComponent(sharedUrl.href) + "&show_text=true&width=500";
+          embed.title = "Original shared Facebook post";
+          embed.loading = "lazy";
+          embed.referrerPolicy = "strict-origin-when-cross-origin";
+          embed.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share");
+          embed.className = "mgc-social-post-embed";
+          card.appendChild(embed);
+          hasSharedEmbed = true;
+        }
+      } catch (_) {}
+    }
+
+    if (post.full_picture && !hasSharedEmbed) {
       const imageUrl = safeFacebookImage(post.full_picture);
       if (imageUrl) {
         const image = document.createElement("img");
