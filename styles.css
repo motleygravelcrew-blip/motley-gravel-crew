@@ -938,3 +938,21 @@ h1,h2,h3,h4,h5,h6{text-align:left}
 @media(max-width:600px){
   .mgc-social-post-embed{height:620px}
 }
+
+
+/* MGC Facebook feed — clear hierarchy for shared-post cards */
+.mgc-social-post-title{
+  margin:0 0 9px;
+  color:#fff;
+  font:800 18px/1.25 Inter,Arial,sans-serif;
+  overflow-wrap:anywhere;
+}
+.mgc-social-post-shared .mgc-social-post-embed{
+  width:100%;
+  height:650px;
+  border:0;
+  background:#fff;
+}
+@media(max-width:600px){
+  .mgc-social-post-shared .mgc-social-post-embed{height:620px}
+}
