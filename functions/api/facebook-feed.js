@@ -8,7 +8,7 @@ export async function onRequestGet({ env }) {
     return json({ error: "Facebook feed is not configured." }, 503, { "Cache-Control": "no-store" });
   }
 
-  const cacheKey = new Request("https://motleygravelcrew.com/api/facebook-feed?schema=shared-v2");
+  const cacheKey = new Request("https://motleygravelcrew.com/api/facebook-feed?schema=diagnostic-v3");
   const cache = caches.default;
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
@@ -28,7 +28,14 @@ export async function onRequestGet({ env }) {
     });
     const payload = await upstream.json();
     if (!upstream.ok || payload.error) {
-      return json({ error: "Facebook feed could not be retrieved." }, 502, { "Cache-Control": "no-store" });
+      const graphError = payload && payload.error ? payload.error : {};
+      return json({
+        error: "Facebook feed could not be retrieved.",
+        facebook_code: Number.isInteger(graphError.code) ? graphError.code : null,
+        facebook_subcode: Number.isInteger(graphError.error_subcode) ? graphError.error_subcode : null,
+        facebook_type: typeof graphError.type === "string" ? graphError.type : null,
+        facebook_message: typeof graphError.message === "string" ? graphError.message.slice(0, 240) : "Facebook returned an unexpected response."
+      }, 502, { "Cache-Control": "no-store" });
     }
 
     const posts = (Array.isArray(payload.data) ? payload.data : []).map((post) => {
