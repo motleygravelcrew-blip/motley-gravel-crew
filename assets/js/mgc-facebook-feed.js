@@ -1,0 +1,93 @@
+(() => {
+  "use strict";
+  const grid = document.getElementById("mgc-social-feed-grid");
+  const status = document.getElementById("mgc-social-feed-status");
+  if (!grid || !status) return;
+
+  const safeFacebookImage = (value) => {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && /(^|\\.)fbcdn\\.net$|(^|\\.)fbsbx\\.com$/i.test(url.hostname) ? url.href : "";
+    } catch (_) { return ""; }
+  };
+
+  const renderPost = (post) => {
+    const card = document.createElement("article");
+    card.className = "mgc-social-post";
+    const body = document.createElement("div");
+    body.className = "mgc-social-post-body";
+
+    if (post.full_picture) {
+      const imageUrl = safeFacebookImage(post.full_picture);
+      if (imageUrl) {
+        const image = document.createElement("img");
+        image.src = imageUrl;
+        image.alt = "Image from a Motley Gravel Crew Facebook post";
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.className = "mgc-social-post-image";
+        card.appendChild(image);
+      }
+    }
+
+    const date = document.createElement("time");
+    const parsedDate = new Date(post.created_time);
+    if (!Number.isNaN(parsedDate.getTime())) {
+      date.dateTime = parsedDate.toISOString();
+      date.textContent = new Intl.DateTimeFormat("en-AU", {
+        day: "numeric", month: "short", year: "numeric", timeZone: "Australia/Perth"
+      }).format(parsedDate);
+    } else {
+      date.textContent = "MGC Facebook";
+    }
+    date.className = "mgc-social-post-date";
+    body.appendChild(date);
+
+    if (post.message) {
+      const message = document.createElement("p");
+      message.className = "mgc-social-post-message";
+      message.textContent = post.message;
+      body.appendChild(message);
+    } else {
+      const message = document.createElement("p");
+      message.className = "mgc-social-post-message mgc-social-post-no-message";
+      message.textContent = "View this update on Facebook.";
+      body.appendChild(message);
+    }
+
+    if (post.permalink_url) {
+      try {
+        const linkUrl = new URL(post.permalink_url);
+        if (linkUrl.protocol === "https:" && (linkUrl.hostname === "facebook.com" || linkUrl.hostname.endsWith(".facebook.com"))) {
+          const link = document.createElement("a");
+          link.href = linkUrl.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.className = "mgc-social-post-link";
+          link.textContent = "VIEW ON FACEBOOK ↗";
+          body.appendChild(link);
+        }
+      } catch (_) {}
+    }
+    card.appendChild(body);
+    return card;
+  };
+
+  fetch("/api/facebook-feed", { headers: { "Accept": "application/json" }, credentials: "same-origin" })
+    .then((response) => {
+      if (!response.ok) throw new Error("Feed unavailable");
+      return response.json();
+    })
+    .then((payload) => {
+      const posts = Array.isArray(payload.posts) ? payload.posts.slice(0, 6) : [];
+      if (!posts.length) {
+        status.textContent = "There are no recent Facebook posts to display. Visit the MGC Facebook page for the latest.";
+        return;
+      }
+      posts.forEach((post) => grid.appendChild(renderPost(post)));
+      status.textContent = "Latest MGC Facebook updates";
+    })
+    .catch(() => {
+      status.textContent = "The Facebook feed is temporarily unavailable. You can still catch up on the MGC Facebook page.";
+    });
+})();
